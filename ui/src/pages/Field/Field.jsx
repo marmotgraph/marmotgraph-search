@@ -35,6 +35,7 @@ import ObjectField from '../../components/Field/ObjectField';
 import TableField from '../../components/Field/TableField';
 import FilePreview from '../../components/FilePreview/FilePreview';
 import { Hint } from '../../components/Hint/Hint';
+import IframePreview from '../../components/IframePreview/IframePreview';
 import Text from '../../components/Text/Text';
 import AsyncHierarchicalFiles from './HierarchicalFiles/AsyncHierarchicalFiles';
 import HierarchicalFiles from './HierarchicalFiles/HierarchicalFiles';
@@ -185,6 +186,14 @@ const getFieldProps = (
       title: 'data descriptor'
     };
     valueComponent = FilePreview;
+  } else if (mapping.isIframe && (data.url || typeof data === 'string')) {
+    // Embedded iframe
+
+    valueProps = {
+      url: typeof data === 'string' ? data : data.url,
+      title: data.value ?? label
+    };
+    valueComponent = IframePreview;
   } else if (mapping.isCitation) {
     // Citation
 

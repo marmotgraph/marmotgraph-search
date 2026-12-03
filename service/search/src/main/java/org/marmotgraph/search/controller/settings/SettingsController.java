@@ -116,6 +116,9 @@ public class SettingsController {
                 case FILE_PREVIEW:
                     propertyDefinition.put("isFilePreview", true);
                     break;
+                case IFRAME:
+                    propertyDefinition.put("isIframe", true);
+                    break;
                 case GROUPED_LINKS:
                     propertyDefinition.put("isGroupedLinks", true);
                     break;
