@@ -89,6 +89,13 @@ const Badges = ({ badges }) => {
           color: splittedBadge[1].trim()
         });
       }
+      else{
+        allBadges.push({
+          name: b,
+          title: null,
+          color: null
+        })
+      }
     }
   });
   return (

@@ -41,7 +41,7 @@ export const Text = ({ content, isMarkdown }) => {
     );
   }
 
-  const html = DOMPurify.sanitize(converter.makeHtml(content))
+  const html = DOMPurify.sanitize(converter.makeHtml(content), { ADD_ATTR: ['target'] })
     .replace(/<p>\s+<\/p>/g, '')
     .replace(/<\/p>\n<p>/g, '</p><p>')
     .replace(/<\/li>\n<li>/g, '</li><li>')
