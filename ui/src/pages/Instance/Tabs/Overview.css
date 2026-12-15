@@ -190,3 +190,39 @@
     }
     
 }
+
+/*
+ * Main fields: "Label : [hint] value" rows.
+ * Label, hint icon and value share the first baseline. A baseline aligned flex row keeps the
+ * label on the first line of a value that wraps, and moves the value below the label
+ * when the row is too narrow.
+ */
+.kgs-tabs__overview__main .kgs-field:has(> .field-label:not(.as-block)) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+}
+
+.kgs-tabs__overview__main .kgs-field > .field-label:not(.as-block) {
+    flex: 0 0 auto;
+    vertical-align: baseline;
+}
+
+.kgs-tabs__overview__main .kgs-field > .field-label:not(.as-block)::after {
+    padding-left: 0;
+}
+
+.kgs-tabs__overview__main .kgs-field > .kgs-hint {
+    flex: 0 0 auto;
+    margin-right: 8px;
+}
+
+.kgs-tabs__overview__main .kgs-field > .kgs-hint svg {
+    margin-top: 0;
+}
+
+.kgs-tabs__overview__main .kgs-field:has(> .field-label:not(.as-block)) > :not(.field-label):not(.kgs-hint) {
+    flex: 1 1 12rem;
+    min-width: 0;
+    vertical-align: baseline;
+}
