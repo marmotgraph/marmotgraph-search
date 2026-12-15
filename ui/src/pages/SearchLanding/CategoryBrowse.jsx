@@ -89,16 +89,37 @@ const CategoryBrowse = ({ intro, guides, onCategorySelect }) => {
     return null;
   }
 
+  // The "All" entry (empty type) is offered as a link next to the title;
+  // the tiles show the individual categories.
+  const allCategory = categories.find(category => !category.type);
+  const tiles = categories.filter(category => category.type);
+  const allCountKnown = !(isFetching && allCategory?.count == null) && allCategory?.count != null;
+  const allLabel = allCategory
+    ? `View all${allCountKnown ? ` ${formatCount(allCategory.count)}` : ''} ${allCategory.unitLabel || 'entries'}`
+    : '';
+
   return (
     <section className="kgs-category-browse" aria-labelledby="kgs-category-browse-title">
-      <h2 id="kgs-category-browse-title" className="kgs-category-browse__title">
-        Browse by category
-      </h2>
+      <div className="kgs-category-browse__header">
+        <h2 id="kgs-category-browse-title" className="kgs-category-browse__title">
+          Browse by category
+        </h2>
+        {allCategory && (
+          <button
+            type="button"
+            className="kgs-category-browse__all"
+            onClick={() => onCategorySelect(allCategory.type)}
+          >
+            {allLabel}
+            <span className="kgs-category-browse__all-arrow" aria-hidden="true">→</span>
+          </button>
+        )}
+      </div>
       {typeof intro === 'string' && intro.trim() && (
         <p className="kgs-category-browse__intro">{intro.trim()}</p>
       )}
       <ul className="kgs-category-browse__grid">
-        {categories.map(category => (
+        {tiles.map(category => (
           <li key={category.type}>
             <button
               type="button"
